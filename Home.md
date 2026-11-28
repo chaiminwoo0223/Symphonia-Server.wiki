@@ -5,16 +5,35 @@
 ## 서비스 흐름
 
 ```mermaid
-flowchart LR
-    A[페어링 추천] --> B[맛집 조회]
-    A --> C[모임 열기]
-    C --> D[참여]
-    D --> E[정산 건 기록]
-    E --> F[보냈어요와 확인 완료]
-    F --> G[피드백]
-    F --> H[개인정보 파기]
-    G -. 다음 추천에 반영 .-> A
+%%{init: {"look": "classic", "flowchart": {"wrappingWidth": 360, "nodeSpacing": 50, "rankSpacing": 45}}}%%
+flowchart TD
+    IN(["자리 정보<br/>관계 · 분위기 · 음주 제약 · 알레르기"])
+    A["<b>① 페어링 추천</b><br/>술과 안주 조합, 곁들일 맛집"]
+    B["<b>② 모임</b><br/>모임 열기 → QR 참여"]
+    C["<b>③ 정산</b><br/>분담금 계산 → 송금 → 입금 확인"]
+    D["<b>④ 익명 평점</b><br/>모임 참여자"]
+    M["<b>④ 회원 평점</b><br/>로그인한 회원"]
+    E[("<b>⑤ 평점 집계</b><br/>조합별 · 상황별")]
+
+    IN --> A
+    A -- "고른 조합" --> B
+    B -- "참여자" --> C
+    C -- "돈이 오간 참여자" --> D
+    D -- "좋아요 · 싫어요" --> E
+    M -- "좋아요 · 싫어요" --> E
+    C ~~~ M
+    E == "다음 추천에 반영" ==> A
+
+    classDef input fill:#f3f4f6,stroke:#6b7280,color:#111827
+    classDef step fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
+    classDef data fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
+    class IN input
+    class B,C step
+    class A,D,M,E data
+    linkStyle 7 stroke:#d97706,stroke-width:4px
 ```
+
+노란색 단계가 추천을 다시 개선하는 데이터 흐름입니다. 평점은 표본이 5건 이상 쌓인 조합부터 점수에 반영합니다. 모임의 개인정보는 보유 기간이 지나면 파기하고, 익명 평점은 남깁니다.
 
 ## 클라이언트
 
