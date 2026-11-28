@@ -1,4 +1,4 @@
-# API 공통 규칙
+# API 설계
 
 모든 경로는 `/api/v1`로 시작합니다. 상세 명세는 local과 dev의 Swagger UI에서 확인하고, prod에서는 명세를 만들지 않습니다.
 
