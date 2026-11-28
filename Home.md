@@ -24,13 +24,7 @@ flowchart TD
     C ~~~ M
     E == "다음 추천에 반영" ==> A
 
-    classDef input fill:#f3f4f6,stroke:#6b7280,color:#111827
-    classDef step fill:#ffffff,stroke:#6b7280,stroke-width:1px,color:#111827
-    classDef data fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#111827
-    class IN input
-    class B,C step
-    class A,D,M,E data
-    linkStyle 7 stroke:#d97706,stroke-width:4px
+
 ```
 
 노란색 단계가 추천을 다시 개선하는 데이터 흐름입니다. 평점은 표본이 5건 이상 쌓인 조합부터 점수에 반영합니다. 모임의 개인정보는 보유 기간이 지나면 파기하고, 익명 평점은 남깁니다.
