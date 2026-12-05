@@ -16,6 +16,8 @@
 
 토큰을 경로에 넣지 않는 이유는 접근 로그, 프록시, 모니터링 도구에 토큰이 남기 때문입니다. 참여, 철회, 정정, 링크 복구는 본문에 구글 ID 토큰도 필요합니다.
 
+로그아웃 요청에 `deviceToken`을 담으면 그 기기에는 더 이상 [알림](알림)을 보내지 않습니다.
+
 ## 응답 형식
 
 본문이 있는 응답은 `StandardResponse`로 감쌉니다. 204 응답에는 본문이 없습니다.
@@ -50,6 +52,7 @@
 | 차수 추가 | 같은 번호가 있으면 기존 차수를 반환 |
 | 보냈어요, 확인 완료, 미입금 되돌리기, 취소, 기록 기간 연장 | 이미 그 상태면 성공으로 반환 |
 | 로그아웃, 모임 삭제 | 이미 처리됐어도 성공 |
+| 기기 토큰 등록 | 같은 토큰은 하나만 남고 마지막에 등록한 회원의 것이 됨 |
 
 ## 엔드포인트
 
@@ -61,6 +64,7 @@
 | 추천 | `GET /pairings/recommendations` | 페어링 추천 |
 | 피드백 | `GET`, `POST /pairings/feedback` | 내 피드백 조회와 기록 |
 | 맛집 | `GET /places/recommendations` | 맛집 조회 |
+| 알림 | `PUT /device-tokens` | 기기 토큰 등록 |
 | 모임장 | `POST`, `GET /gatherings` | 모임 열기, 내 모임 목록 |
 | 모임장 | `PATCH`, `DELETE /gatherings/{gatheringId}` | 이름 수정, 삭제 |
 | 모임장 | `POST /gatherings/{gatheringId}/join-token` | 참여 토큰 재발급 |
