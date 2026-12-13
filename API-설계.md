@@ -7,7 +7,7 @@
 | 회원 | `Authorization: Bearer <액세스 토큰>` | 회원, 모임장 기능 |
 | 참여 | `X-Join-Token` 헤더 | 참여 화면, 참여, 철회, 정정, 링크 복구 |
 | 개인 링크 | `X-Link-Token` 헤더 | 분담금, 수금 화면, 모임 페어링 피드백 |
-| 없음 | | 가입, 로그인, 재발급, 맛집 조회 |
+| 없음 | | 약관 버전 조회, 가입, 로그인, 재발급, 맛집 조회 |
 | 선택 | `Authorization` 헤더(로그인한 상태일 때) | 로그아웃, 페어링 추천 |
 
 로그아웃과 페어링 추천은 토큰 없이도 호출됩니다. 다만 액세스 토큰을 보내야 로그아웃이 그 토큰을 블랙리스트에 올리고, 추천이 회원의 싫어요 조합을 제외합니다.
@@ -57,6 +57,7 @@
 | 영역 | 메서드와 경로 | 기능 |
 |---|---|---|
 | 인증 | `POST /auth/signup`, `/auth/login`, `/auth/refresh`, `/auth/logout` | 가입, 로그인, 재발급, 로그아웃 |
+| 회원 | `GET /members/consent` | 가입 약관 버전 조회 |
 | 회원 | `GET`, `PATCH`, `DELETE /members/me` | 조회, 수정, 탈퇴 |
 | 회원 | `GET /members/me/withdrawal-check` | 탈퇴 전 확인 |
 | 추천 | `GET /pairings/recommendations` | 페어링 추천 |
